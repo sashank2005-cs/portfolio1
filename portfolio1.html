@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Developer Portfolio — Your Name</title>
+<meta name="description" content="Portfolio showcasing projects, skills and contact information." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-1:#071028; --bg-2:#0f172a;
+    --card: rgba(255,255,255,0.04);
+    --accent1:#7c3aed; --accent2:#06b6d4;
+    --glass: rgba(255,255,255,0.03);
+    --muted: rgba(255,255,255,0.72);
+    --glass-2: rgba(255,255,255,0.02);
+    --max-width:1100px;
+    --radius:12px;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg-1),var(--bg-2));color:var(--muted);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+
+  .container{max-width:var(--max-width);margin:0 auto;padding:28px}
+
+  /* NAVBAR */
+  header{position:sticky;top:12px;z-index:40}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:14px;border:1px solid rgba(255,255,255,0.03);backdrop-filter: blur(6px)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:46px;height:46px;background:linear-gradient(135deg,var(--accent1),var(--accent2));border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff}
+  .nav-links{display:flex;gap:12px;align-items:center}
+  .nav-links a{padding:8px 10px;border-radius:8px;font-weight:600;color:var(--muted)}
+  .nav-links a:hover{background:rgba(255,255,255,0.02)}
+  .cta{padding:8px 12px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;border-radius:10px;font-weight:700}
+  .hamburger{display:none;background:transparent;border:0;color:var(--muted);font-size:20px}
+
+  /* HERO */
+  .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:28px}
+  .hero-left h1{font-size:36px;margin:0 0 12px;color:white;line-height:1.05}
+  .lead{margin:0 0 18px;color:rgba(255,255,255,0.75)}
+  .hero-cta{display:flex;gap:10px}
+  .card{background:var(--card);padding:18px;border-radius:var(--radius);border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 36px rgba(2,6,23,0.6)}
+  .hero-right{display:flex;flex-direction:column;gap:12px}
+  .profile-pic{width:100%;height:340px;border-radius:10px;background-image:linear-gradient(135deg,var(--accent1),var(--accent2));display:grid;place-items:center;color:white;font-weight:800;font-size:28px}
+
+  /* SECTIONS */
+  section{margin-top:22px}
+  h2{margin:0 0 12px;color:white}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .project-card{padding:14px;border-radius:12px;background:linear-gradient(180deg,var(--glass),var(--glass-2));border:1px solid rgba(255,255,255,0.02);transition:transform .18s ease,box-shadow .18s ease}
+  .project-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(5,8,20,0.6)}
+  .project-title{font-weight:700;color:white}
+  .project-desc{font-size:14px;color:rgba(255,255,255,0.7);margin:8px 0 12px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);color:var(--muted)}
+
+  /* SKILLS */
+  .skills{display:flex;flex-wrap:wrap;gap:10px}
+  .skill{background:rgba(255,255,255,0.02);padding:8px 10px;border-radius:999px;font-weight:600;color:var(--muted)}
+
+  /* CONTACT */
+  form{display:grid;gap:10px}
+  input, textarea{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;resize:vertical}
+  button[type="submit"]{padding:10px 12px;border-radius:8px;background:linear-gradient(90deg,var(--accent1),var(--accent2));border:0;color:white;font-weight:700;cursor:pointer}
+
+  /* FOOTER */
+  footer{margin-top:28px;text-align:center;color:rgba(255,255,255,0.5);font-size:13px;padding-bottom:28px}
+
+  /* Responsive */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr}
+    .hero-right .profile-pic{height:220px}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+    .nav-links{display:none}
+    .hamburger{display:block}
+  }
+  @media (max-width:640px){
+    .grid-3{grid-template-columns:1fr}
+    .grid-2{grid-template-columns:1fr}
+    .hero-left h1{font-size:28px}
+  }
+
+  /* Mobile menu (simple) */
+  .mobile-menu{position:fixed;left:12px;right:12px;top:72px;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(0,0,0,0.5), rgba(0,0,0,0.35));backdrop-filter: blur(8px);display:none;flex-direction:column;gap:8px;z-index:60;border:1px solid rgba(255,255,255,0.03)}
+  .mobile-menu a{padding:8px 12px;border-radius:8px}
+  .mobile-menu.show{display:flex}
+
+  /* small helpers */
+  .row{display:flex;gap:12px;align-items:center}
+  .muted{color:rgba(255,255,255,0.65)}
+  .center{display:grid;place-items:center;padding:18px}
+  /* smooth scroll */
+  html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <nav class="nav" role="navigation" aria-label="Main navigation">
+        <div class="brand">
+          <div class="logo">YN</div>
+          <div>
+            <div style="font-weight:800;color:white">Your Name</div>
+            <div class="muted" style="font-size:12px">Frontend Developer</div>
+          </div>
+        </div>
+
+        <div class="nav-links" aria-hidden="false">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact" class="cta">Contact</a>
+        </div>
+
+        <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
+      </nav>
+
+      <!-- mobile -->
+      <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#projects" class="mobile-link">Projects</a>
+        <a href="#skills" class="mobile-link">Skills</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <div class="card">
+            <h1>Hi — I'm Your Name.<br /><span style="font-weight:500;color:var(--muted)">I build thoughtful UI and scalable frontend apps.</span></h1>
+            <p class="lead">I specialize in building responsive, accessible, and performant web applications using modern JavaScript, React, and clean CSS.</p>
+
+            <div class="hero-cta row">
+              <a href="#projects" class="cta">See my work</a>
+              <a href="#contact" style="padding:8px 12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03;color:var(--muted)">Get in touch</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-right">
+          <div class="profile-pic center">Your<br>Photo</div>
+          <div class="card">
+            <div style="font-weight:700;color:white">Quick facts</div>
+            <div class="muted" style="margin-top:8px">Location: City, Country • Available for freelance</div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <h2>About</h2>
+        <div class="card">
+          <p class="muted">I’m a frontend developer with X years of experience creating delightful web experiences. I enjoy turning complex problems into simple, beautiful interfaces.</p>
+          <p style="margin-top:8px" class="muted">I care about accessibility, performance, and maintainable code. In my spare time I contribute to open-source and write about frontend engineering.</p>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="grid-3">
+          <!-- repeat project card -->
+          <article class="project-card" aria-labelledby="p1">
+            <div id="p1" class="project-title">Project Alpha</div>
+            <div class="project-desc">A single-page app for tracking tasks with realtime sync and offline support.</div>
+            <div class="tags">
+              <span class="tag">React</span>
+              <span class="tag">IndexedDB</span>
+              <span class="tag">PWA</span>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <a href="#" style="font-weight:700;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.03)">Demo</a>
+              <a href="#" style="font-weight:700;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03)">Code</a>
+            </div>
+          </article>
+
+          <article class="project-card" aria-labelledby="p2">
+            <div id="p2" class="project-title">Design System</div>
+            <div class="project-desc">A component library with tokens, accessible patterns and design documentation.</div>
+            <div class="tags"><span class="tag">Storybook</span><span class="tag">CSS Modules</span></div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <a href="#" style="font-weight:700;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.03)">Demo</a>
+              <a href="#" style="font-weight:700;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03)">Code</a>
+            </div>
+          </article>
+
+          <article class="project-card" aria-labelledby="p3">
+            <div id="p3" class="project-title">Portfolio CMS</div>
+            <div class="project-desc">Headless CMS integration with static site generation for fast personal sites.</div>
+            <div class="tags"><span class="tag">Gatsby</span><span class="tag">GraphQL</span></div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <a href="#" style="font-weight:700;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.03)">Demo</a>
+              <a href="#" style="font-weight:700;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03)">Code</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills">
+        <h2>Skills</h2>
+        <div class="card">
+          <div class="skills">
+            <span class="skill">HTML</span>
+            <span class="skill">CSS / Sass</span>
+            <span class="skill">JavaScript (ES6+)</span>
+            <span class="skill">React</span>
+            <span class="skill">TypeScript</span>
+            <span class="skill">Accessibility</span>
+            <span class="skill">Performance</span>
+            <span class="skill">Testing</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <h2>Contact</h2>
+        <div class="card">
+          <form id="contactForm" onsubmit="return false">
+            <div class="grid-2">
+              <input id="cname" type="text" placeholder="Your name" required />
+              <input id="cemail" type="email" placeholder="Email" required />
+            </div>
+            <textarea id="cmsg" rows="5" placeholder="Message" required></textarea>
+            <div style="display:flex;gap:12px;align-items:center">
+              <button type="submit" id="sendContact">Send message</button>
+              <div id="contactStatus" class="muted" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <footer>
+        <div class="muted">© <span id="year"></span> Your Name • Built with ❤️</div>
+      </footer>
+    </main>
+  </div>
+
+<script>
+  // mobile menu toggle
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    const show = mobileMenu.classList.toggle('show');
+    mobileMenu.setAttribute('aria-hidden', !show);
+  });
+  document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', ()=> {
+    mobileMenu.classList.remove('show'); mobileMenu.setAttribute('aria-hidden', 'true');
+  }));
+
+  // contact form (no backend): show a fake success and clear
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const status = document.getElementById('contactStatus');
+    const sendBtn = document.getElementById('sendContact');
+    sendBtn.disabled = true;
+    status.textContent = 'Sending...';
+    setTimeout(() => {
+      status.textContent = 'Thanks — message sent! (This demo does not send emails.)';
+      sendBtn.disabled = false;
+      document.getElementById('cname').value = '';
+      document.getElementById('cemail').value = '';
+      document.getElementById('cmsg').value = '';
+    }, 800);
+  });
+
+  // populate year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // optional: keyboard shortcut to focus message (g)
+  window.addEventListener('keydown', (e) => {
+    if(e.key.toLowerCase() === 'g' && !e.metaKey && !e.ctrlKey) {
+      e.preventDefault();
+      document.getElementById('cmsg').focus();
+    }
+  });
+</script>
+</body>
+</html>
+
